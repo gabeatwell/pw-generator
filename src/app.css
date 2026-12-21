@@ -8,8 +8,11 @@
 
 :root {
 	--serif: 'Suez', monospace;
-	--blue: hsl(231, 95%, 29%);
-	--green: hsl(90, 98%, 22%);
-	--bg: #9c9c9c;
-	--fg: #fefefe;
+	--blue: #3a4ef0;
+	--green: #00b3a4;
+	--bg: #f4f1de;
+	--fg: #1a1a1a;
+	--card: #ffffff;
+	--danger: #ff4757;
+	--border: #1a1a1a;
 }

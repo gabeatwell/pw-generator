@@ -1,4 +1,5 @@
-<script>
+<script lang="ts">
+	import '../app.css';
 </script>
 
 <main>
@@ -7,7 +8,8 @@
 
 <style>
 	:global(body) {
-		background: white;
+		background: var(--bg);
+		color: var(--fg);
 	}
 
 	main {

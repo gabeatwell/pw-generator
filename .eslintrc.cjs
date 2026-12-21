@@ -14,7 +14,17 @@ module.exports = {
 	},
 	overrides: [
 		{
-			files: ['**/*.svelte.js', '**/*.svelte.ts'],
+			files: ['**/*.ts', '**/*.d.ts'],
+			parser: '@typescript-eslint/parser',
+			parserOptions: { sourceType: 'module', ecmaVersion: 2022 },
+			rules: {
+				'no-unused-vars': 'off',
+				'no-undef': 'off'
+			}
+		},
+		{
+			files: ['*.svelte'],
+			parserOptions: { parser: '@typescript-eslint/parser' },
 			globals: {
 				$state: 'readonly',
 				$derived: 'readonly',
