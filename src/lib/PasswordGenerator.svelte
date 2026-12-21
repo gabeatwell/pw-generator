@@ -23,23 +23,28 @@
 		typeof window !== 'undefined' &&
 		window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-	const poolSize = $derived(
-		(includeUppercase ? UPPERCASE.length : 0) +
-			(includeLowercase ? LOWERCASE.length : 0) +
-			(includeNumbers ? NUMBERS.length : 0) +
-			(includeSpecialChars ? SPECIAL.length : 0)
+	const selectedCount = $derived(
+		(includeUppercase ? 1 : 0) +
+			(includeLowercase ? 1 : 0) +
+			(includeNumbers ? 1 : 0) +
+			(includeSpecialChars ? 1 : 0)
 	);
 
 	// live password strength meter
 	const strength = $derived.by(() => {
-		if (poolSize === 0) return { label: 'No types selected', pct: 0, color: 'var(--danger)' };
-		const bits = length * Math.log2(poolSize);
-		const pct = Math.max(6, Math.min(100, (bits / 128) * 100));
-		if (bits < 40) return { label: 'Weak', pct, color: '#ff4757' };
-		if (bits < 60) return { label: 'Fair', pct, color: '#ff9f1c' };
-		if (bits < 80) return { label: 'Good', pct, color: '#ffd60a' };
-		if (bits < 110) return { label: 'Strong', pct, color: '#7ac74f' };
-		return { label: 'Excellent', pct, color: 'var(--green)' };
+		const pct = (selectedCount / 4) * 100;
+		switch (selectedCount) {
+			case 0:
+				return { label: 'No types selected', pct: 0, color: 'var(--danger)' };
+			case 1:
+				return { label: 'Weak', pct, color: '#ff4757' };
+			case 2:
+				return { label: 'Fair', pct, color: '#ff9f1c' };
+			case 3:
+				return { label: 'Good', pct, color: '#6aa300' };
+			default:
+				return { label: 'Excellent', pct, color: 'var(--green)' };
+		}
 	});
 
 	// scramble reveal
