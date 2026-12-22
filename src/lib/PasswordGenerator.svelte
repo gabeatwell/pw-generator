@@ -251,7 +251,7 @@
 		color: var(--fg);
 
 		@media (width <= 768px) {
-			margin: 0 0.5rem;
+			margin-inline: auto;
 			padding: 1rem;
 			box-shadow: 4px 4px 0 var(--border);
 			max-width: calc(100vw - 1rem);
