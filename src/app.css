@@ -7,13 +7,44 @@
 }
 
 :root {
-	--serif: 'Suez', monospace;
-	--blue: #3a4ef0;
-	--green: #00b3a4;
-	/*--bg: #f4f1de;*/
-	--bg: #d6d6d6;
-	--fg: #1a1a1a;
-	--card: #ffffff;
-	--danger: #ff4757;
-	--border: #1a1a1a;
+	/* constructivism palette */
+	--paper: #e8e1cf;
+	--paper-2: #f5f1e5;
+	--ink: #141414;
+	--red: #c81e12;
+	--red-dark: #9c150c;
+	--ochre: #7a4d00;
+	--olive: #4d6116;
+	--danger: #b3161c;
+
+	/* type */
+	--display: 'Suez', 'Courier New', monospace;
+	--grotesk: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--mono: 'Courier New', ui-monospace, monospace;
+
+	/* semantic aliases */
+	--bg: var(--paper);
+	--fg: var(--ink);
+	--card: var(--paper-2);
+	--border: var(--ink);
+
+	color-scheme: light;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--grotesk);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--red);
+	color: var(--paper-2);
 }

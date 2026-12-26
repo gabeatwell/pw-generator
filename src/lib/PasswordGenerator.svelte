@@ -37,13 +37,13 @@
 			case 0:
 				return { label: 'No types selected', pct: 0, color: 'var(--danger)' };
 			case 1:
-				return { label: 'Weak', pct, color: '#ff4757' };
+				return { label: 'Weak', pct, color: 'var(--red)' };
 			case 2:
-				return { label: 'Fair', pct, color: '#ff9f1c' };
+				return { label: 'Fair', pct, color: 'var(--ochre)' };
 			case 3:
-				return { label: 'Good', pct, color: '#6aa300' };
+				return { label: 'Good', pct, color: 'var(--olive)' };
 			default:
-				return { label: 'Excellent', pct, color: 'var(--green)' };
+				return { label: 'Excellent', pct, color: 'var(--ink)' };
 		}
 	});
 
@@ -126,107 +126,130 @@
 </script>
 
 <div class="wrapper">
-	<img src="/logos/passcraft-serif.svg" alt="passcraft logo" />
+	<div class="masthead" aria-hidden="true">
+		<span class="masthead-index">01</span>
+		<span class="masthead-title">Password Generator</span>
+		<span class="masthead-mark"></span>
+	</div>
 
-	<p class="center tagline">The easiest password generator you'll find!</p>
+	<div class="panel">
+		<img src="/logos/passcraft-serif.svg" alt="passcraft logo" />
 
-	<hr />
+		<p class="tagline">The easiest password generator you'll find!</p>
 
-	<label class="number">
-		<h3>Password Length</h3>
-		:
-		<input type="number" bind:value={length} min="4" max="32" />
-	</label>
+		<hr />
 
-	<label>
-		<input type="checkbox" bind:checked={includeUppercase} />
-		<em>Uppercase Letters</em>
-	</label>
+		<label class="length">
+			<span class="field-head">
+				<span class="idx">A</span>
+				<span>Password Length</span>
+			</span>
+			<input type="number" bind:value={length} min="4" max="32" />
+		</label>
 
-	<label>
-		<input type="checkbox" bind:checked={includeLowercase} />
-		<em>Lowercase Letters</em>
-	</label>
+		<fieldset class="charset">
+			<legend>
+				<span class="idx">B</span>
+				<span>Character Set</span>
+			</legend>
 
-	<label>
-		<input type="checkbox" bind:checked={includeNumbers} />
-		<em>Numbers</em>
-	</label>
+			<label>
+				<input type="checkbox" bind:checked={includeUppercase} />
+				<em>Uppercase Letters</em>
+			</label>
 
-	<label>
-		<input type="checkbox" bind:checked={includeSpecialChars} />
-		<em>Special Characters</em>
-	</label>
+			<label>
+				<input type="checkbox" bind:checked={includeLowercase} />
+				<em>Lowercase Letters</em>
+			</label>
 
-	<button class="gen" onclick={generatePassword}>Generate Password</button>
+			<label>
+				<input type="checkbox" bind:checked={includeNumbers} />
+				<em>Numbers</em>
+			</label>
 
-	{#if error}
-		<p class="error" role="alert">{error}</p>
-	{/if}
+			<label>
+				<input type="checkbox" bind:checked={includeSpecialChars} />
+				<em>Special Characters</em>
+			</label>
+		</fieldset>
 
-	<!-- <button class="save" onclick={savePasswordToFile}>Save Password to File</button> -->
+		<button class="gen" onclick={generatePassword}>Generate Password</button>
 
-	<div class="generated">
-		<div
-			class="strength"
-			role="meter"
-			aria-label="Password Strength"
-			aria-valuemin="0"
-			aria-valuemax="100"
-			aria-valuenow={Math.round(strength.pct)}
-		>
-			<div class="strength-head">
-				<span class="label">Strength</span>
-				<span class="value" style:color={strength.color}>{strength.label}</span>
+		{#if error}
+			<p class="error" role="alert">{error}</p>
+		{/if}
+
+		<div class="generated">
+			<span class="stamp" aria-hidden="true">Output</span>
+
+			<div
+				class="strength"
+				role="meter"
+				aria-label="Password Strength"
+				aria-valuemin="0"
+				aria-valuemax="100"
+				aria-valuenow={Math.round(strength.pct)}
+			>
+				<div class="strength-head">
+					<span class="label">Strength</span>
+					<span class="value" style:color={strength.color}>{strength.label}</span>
+				</div>
+				<div class="track">
+					<div
+						class="fill"
+						style:width={`${strength.pct}%`}
+						style:background={strength.color}
+					></div>
+				</div>
 			</div>
-			<div class="track">
-				<div class="fill" style:width={`${strength.pct}%`} style:background={strength.color}></div>
+
+			<div class="result">
+				<h4>Your password is:</h4>
+				<p class="pw" aria-live="polite">{display || '-'}</p>
 			</div>
-		</div>
 
-		<div class="result">
-			<h4>Your password is:</h4>
-			<p class="center pw" aria-live="polite">{display || '-'}</p>
-		</div>
+			<div class="actions">
+				<button class="copy" onclick={copyPassword} disabled={!password}>
+					{#if copied}
+						<svg
+							class="ico"
+							transition:scale={{ start: 0.4, duration: 180 }}
+							viewBox="0 0 24 24"
+							width="18"
+							height="18"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M20 6 9 17l-5-5" />
+						</svg>
+						<span>Copied!</span>
+					{:else}
+						<svg
+							class="ico"
+							viewBox="0 0 24 24"
+							width="18"
+							height="18"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<rect x="9" y="9" width="11" height="11" rx="2" />
+							<path d="M5 15V5a2 2 0 0 1 2-2h10" />
+						</svg>
+						<span>Copy</span>
+					{/if}
+				</button>
 
-		<div class="actions">
-			<button class="copy" onclick={copyPassword} disabled={!password}>
-				{#if copied}
-					<svg
-						class="ico"
-						transition:scale={{ start: 0.4, duration: 180 }}
-						viewBox="0 0 24 24"
-						width="18"
-						height="18"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2.5"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-					>
-						<path d="M20 6 9 17l-5-5" />
-					</svg>
-					<span>Copied!</span>
-				{:else}
-					<svg
-						class="ico"
-						viewBox="0 0 24 24"
-						width="18"
-						height="18"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-					>
-						<rect x="9" y="9" width="11" height="11" rx="2" />
-						<path d="M5 15V5a2 2 0 0 1 2-2h10" />
-					</svg>
-					<span>Copy</span>
-				{/if}
-			</button>
-
-			<button class="save" onclick={savePasswordToFile} disabled={!password}>Save to File</button>
+				<button class="save" onclick={savePasswordToFile} disabled={!password}>
+					Save to File
+				</button>
+			</div>
 		</div>
 	</div>
 </div>
@@ -239,79 +262,193 @@
 
 <style>
 	.wrapper {
-		background-color: var(--card);
-		border: 3px solid var(--border);
-		border-radius: 10px;
-		padding: 1.5rem;
-		box-shadow: 0 0 10px var(--border);
 		width: 100%;
-		max-width: 500px;
+		max-width: 520px;
 		box-sizing: border-box;
-		font-family: 'Segoe UI', Verdana, Geneva, Tahoma, sans-serif;
-		color: var(--fg);
+		background: var(--card);
+		border: 3px solid var(--ink);
+		color: var(--ink);
+		font-family: var(--grotesk);
+	}
 
+	/* masthead: black bar + red index + red/black stripe */
+	.masthead {
+		display: flex;
+		align-items: stretch;
+		background: var(--ink);
+		color: var(--paper-2);
+		border-bottom: 3px solid var(--ink);
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.masthead-index {
+		display: grid;
+		place-items: center;
+		padding: 0.55rem 0.8rem;
+		background: var(--red);
+		border-right: 3px solid var(--ink);
+	}
+
+	.masthead-title {
+		flex: 1;
+		min-width: 0;
+		padding: 0.55rem 0.8rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.masthead-mark {
+		width: clamp(2.5rem, 20%, 5.5rem);
+		border-left: 3px solid var(--ink);
+		background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--ink) 8px 16px);
+	}
+
+	.panel {
+		padding: clamp(1rem, 4vw, 1.75rem);
+	}
+
+	.panel img {
+		display: block;
+		width: 100%;
+		max-width: 280px;
+		height: auto;
+		margin: 0 auto 0.75rem;
+		filter: brightness(0); /* flattens the logo to ink */
 		@media (width <= 768px) {
-			margin-inline: auto;
-			padding: 1rem;
-			box-shadow: 4px 4px 0 var(--border);
-			max-width: calc(100vw - 1rem);
+			max-width: 230px;
 		}
+	}
 
-		& hr {
-			border: none;
-			border-top: 2px solid var(--border);
-			margin-inline: auto;
-			width: 100%;
-		}
+	.tagline {
+		margin: 0 0 1.1rem;
+		text-align: center;
+		text-wrap: balance;
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
 
-		& .tagline {
-			text-align: center;
-			color: var(--fg);
-			font-weight: 600;
-			letter-spacing: 0.3px;
-			margin: 0 0 1rem;
-		}
+	hr {
+		border: none;
+		border-top: 3px solid var(--ink);
+		width: 100%;
+		margin: 0 0 1.15rem;
+	}
 
-		& .number {
-			display: flex;
-			align-items: center;
-			justify-content: space-evenly;
-		}
+	.length {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.15rem;
+	}
 
-		& .center {
-			text-align: center;
-			color: var(--fg);
-		}
+	.field-head,
+	.charset legend {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
 
-		& label {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			margin-left: 1.1rem;
-			margin-bottom: 0.5rem;
-			letter-spacing: 0.5px;
-			font-family: Verdana, Geneva, Tahoma, sans-serif;
-			font-size: 1rem;
+	.idx {
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.4rem;
+		padding: 0.12rem 0.3rem;
+		background: var(--ink);
+		color: var(--paper-2);
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0;
+		line-height: 1.2;
+	}
 
-			& em {
-				color: var(--fg);
-				font-weight: 600;
-				font-style: normal;
-			}
+	input[type='number'] {
+		width: 5.5rem;
+		padding: 0.35rem 0.5rem;
+		border: 3px solid var(--ink);
+		border-radius: 0;
+		background: var(--paper);
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: 1.35rem;
+		font-weight: 700;
+		text-align: center;
+	}
 
-			& h3 {
-				color: var(--fg);
-			}
+	.charset {
+		margin: 0 0 1.25rem;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
 
-			&:first-child {
-				margin-bottom: -0.25rem;
-				margin-left: 0;
-			}
+	.charset legend {
+		margin-bottom: 0.6rem;
+	}
 
-			&:nth-child(5) {
-				margin-bottom: 1rem;
-			}
-		}
+	.charset label {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.55rem 0.1rem;
+		border-bottom: 2px solid var(--ink);
+		font-family: var(--grotesk);
+		font-size: 0.92rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.charset label:last-child {
+		border-bottom: 3px solid var(--ink);
+	}
+
+	.charset label:hover em {
+		color: var(--red-dark);
+	}
+
+	.charset em {
+		font-style: normal;
+	}
+
+	input[type='checkbox'] {
+		appearance: none;
+		flex: none;
+		width: 1.2rem;
+		height: 1.2rem;
+		margin: 0;
+		border: 3px solid var(--ink);
+		border-radius: 0;
+		background: var(--paper-2);
+		cursor: pointer;
+	}
+
+	input[type='checkbox']:checked {
+		background: var(--red);
+	}
+
+	input[type='number']:focus-visible,
+	input[type='checkbox']:focus-visible {
+		outline: 3px solid var(--red);
+		outline-offset: 2px;
 	}
 
 	button {
@@ -319,213 +456,242 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		color: #fff;
-		border: 3px solid var(--border);
-		border-radius: 8px;
-		padding: 10px 20px;
-		font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+		padding: 0.8rem 1.1rem;
+		border: 3px solid var(--ink);
+		border-radius: 0;
+		background: var(--paper-2);
+		color: var(--ink);
+		font-family: var(--grotesk);
+		font-size: 0.82rem;
 		font-weight: 800;
-		letter-spacing: 0.5px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 		cursor: pointer;
-		text-align: center;
 		transition:
-			transform 0.12s ease,
-			box-shadow 0.12s ease,
-			background-color 0.2s ease;
-		box-shadow: 3px 3px 0 var(--border);
+			background-color 0.12s linear,
+			color 0.12s linear;
+	}
 
-		&:active:not(:disabled) {
-			transform: translate(3px, 3px);
-			box-shadow: 0 0 0 var(--border);
-		}
+	button:focus-visible {
+		outline: 3px solid var(--red);
+		outline-offset: 3px;
+	}
 
-		&:disabled {
-			opacity: 0.45;
-			cursor: not-allowed;
-			box-shadow: none;
-		}
-
-		& .ico {
-			display: block;
-		}
+	button:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
 	}
 
 	.gen {
-		display: block;
+		display: flex;
 		width: 100%;
-		margin-top: 1.5rem;
-		background-color: var(--green);
-		font-size: clamp(1rem, 1.25vw, 1.15rem);
+		background: var(--red);
+		color: var(--paper-2);
+	}
 
-		&:hover:not(:disabled) {
-			background-color: #009e90;
-		}
+	.gen:hover:not(:disabled) {
+		background: var(--ink);
+	}
+
+	.gen:active:not(:disabled) {
+		background: var(--red-dark);
 	}
 
 	.error {
-		background: #fff2f3;
+		margin: 0.85rem 0 0;
+		padding: 0.6rem 0.75rem;
 		border: 2px solid var(--danger);
-		border-radius: 8px;
+		border-left-width: 6px;
+		background: var(--paper-2);
 		color: var(--danger);
+		font-family: var(--mono);
+		font-size: 0.78rem;
 		font-weight: 700;
-		padding: 0.5rem 0.75rem;
-		margin: 0.75rem 0 0;
+		letter-spacing: 0.04em;
+		line-height: 1.45;
+		text-transform: uppercase;
 	}
 
 	.generated {
-		margin-top: 1.5rem;
-		border: 2px solid var(--border);
-		border-radius: 10px;
-		padding: 1rem;
-		background: #fafaf2;
+		position: relative;
+		margin-top: 1.8rem;
+		padding: 1.35rem 1rem 1rem;
+		border: 3px solid var(--ink);
+		background: var(--paper);
+	}
 
-		& .strength {
-			margin-bottom: 1rem;
-		}
+	.stamp {
+		position: absolute;
+		top: -0.85rem;
+		right: 1rem;
+		padding: 0.18rem 0.55rem;
+		border: 2px solid var(--ink);
+		background: var(--red);
+		color: var(--paper-2);
+		font-family: var(--mono);
+		font-size: 0.62rem;
+		font-weight: 700;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
 
-		& .strength-head {
-			display: flex;
-			justify-content: space-between;
-			align-items: baseline;
-			font-size: 0.8rem;
-			font-weight: 800;
-			letter-spacing: 1px;
-			text-transform: uppercase;
-			margin-bottom: 0.4rem;
-		}
+	.strength {
+		margin-bottom: 1.1rem;
+	}
 
-		& .strength-head .label {
-			color: #6b6b6b;
-		}
+	.strength-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 0.45rem;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
 
-		& .strength-head .value {
-			font-weight: 800;
-		}
+	.strength-head .label {
+		color: var(--ink);
+	}
 
-		& .track {
-			height: 16px;
-			border: 2px solid var(--border);
-			border-radius: 999px;
-			background: #e9e9df;
-			overflow: hidden;
-		}
+	.strength-head .value {
+		font-weight: 700;
+	}
 
-		& .fill {
-			height: 100%;
-			border-radius: 999px;
-			transition:
-				width 0.5s cubic-bezier(0.22, 0.9, 0.24, 1),
-				background-color 0.3s ease;
-		}
+	.track {
+		height: 14px;
+		border: 2px solid var(--ink);
+		border-radius: 0;
+		background: var(--paper-2);
+		overflow: hidden;
+	}
 
-		& .result {
-			border: 2px solid var(--border);
-			border-radius: 8px;
-			background: var(--card);
-			padding: 0.5rem;
-			margin-bottom: 1rem;
-		}
+	.fill {
+		height: 100%;
+		transition:
+			width 0.35s steps(8, end),
+			background-color 0.2s linear;
+	}
 
-		& h4 {
-			color: var(--fg);
-			letter-spacing: 1px;
-			font-size: clamp(0.8rem, 1vw, 0.95rem);
-			font-weight: 700;
-			text-align: center;
-			margin: 0 0 0.25rem;
-			text-transform: uppercase;
-		}
+	.result {
+		margin-bottom: 1rem;
+		padding: 0.6rem 0.5rem 0.7rem;
+		border: 2px solid var(--ink);
+		background: var(--paper-2);
+	}
 
-		& .pw {
-			font-family: 'Suez', 'Courier New', monospace;
-			font-size: clamp(1rem, 1.6vw, 1.35rem);
-			font-weight: bold;
-			word-break: break-all;
-			overflow-wrap: anywhere;
-			line-height: 1.4;
-			padding: 0.4rem;
-			margin: 0;
-			color: var(--fg);
-			min-height: 1.5em;
-		}
+	.result h4 {
+		margin: 0 0 0.3rem;
+		font-family: var(--mono);
+		font-size: 0.66rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-align: center;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
 
-		& .actions {
-			display: flex;
-			gap: 0.75rem;
+	.pw {
+		margin: 0;
+		padding: 0.3rem 0.25rem;
+		min-height: 1.5em;
+		font-family: var(--display);
+		font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		line-height: 1.35;
+		word-break: break-all;
+		overflow-wrap: anywhere;
+		text-align: center;
+		color: var(--ink);
+	}
 
-			& button {
-				flex: 1;
-			}
-		}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	.actions button {
+		flex: 1 1 8rem;
+		padding: 0.7rem 0.75rem;
+		font-size: 0.74rem;
 	}
 
 	.copy {
-		background-color: var(--blue);
+		background: var(--ink);
+		color: var(--paper-2);
+	}
 
-		&:hover:not(:disabled) {
-			background-color: #2f40c9;
-		}
+	.copy:hover:not(:disabled) {
+		background: var(--red);
+	}
+
+	.copy:active:not(:disabled),
+	.save:active:not(:disabled) {
+		background: var(--red-dark);
+		color: var(--paper-2);
 	}
 
 	.save {
-		background-color: var(--fg);
-		color: var(--card);
-
-		&:hover:not(:disabled) {
-			background-color: #000;
-		}
+		background: var(--paper-2);
+		color: var(--ink);
 	}
 
-	input {
-		&[type='number'] {
-			width: fit-content;
-			padding: 6px;
-			font-size: clamp(1rem, 1vw, 1.3rem);
-			font-weight: 700;
-			letter-spacing: 1px;
-			text-align: center;
-			border: 2px solid var(--border);
-			border-radius: 8px;
-			background: var(--card);
-			color: var(--fg);
-		}
-
-		&[type='checkbox'] {
-			accent-color: var(--green);
-			margin-right: 0.5rem;
-			width: clamp(1.1rem, 1vw, 1.5rem);
-			height: clamp(1.1rem, 1vw, 1.5rem);
-			cursor: pointer;
-		}
+	.save:hover:not(:disabled) {
+		background: var(--ink);
+		color: var(--paper-2);
 	}
 
-	img {
-		width: 100%;
-		max-width: 300px;
-		height: auto;
+	.ico {
 		display: block;
-		margin: 0 auto 0.75rem auto;
-
-		@media (width <= 768px) {
-			max-width: 250px;
-		}
+		flex: none;
 	}
 
 	.toast {
 		position: fixed;
-		bottom: 1.5rem;
-		left: 50%;
-		margin-left: -8rem;
-		width: 16rem;
-		background: var(--fg);
-		color: var(--card);
-		border: 3px solid var(--border);
-		border-radius: 10px;
-		box-shadow: 4px 4px 0 var(--border);
-		padding: 0.75rem 1rem;
-		text-align: center;
-		font-weight: 800;
-		letter-spacing: 0.5px;
+		left: 0;
+		right: 0;
+		bottom: 1.25rem;
 		z-index: 50;
+		width: fit-content;
+		max-width: calc(100vw - 2rem);
+		margin-inline: auto;
+		padding: 0.65rem 1rem;
+		border: 3px solid var(--red);
+		background: var(--ink);
+		color: var(--paper-2);
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	@media (width <= 480px) {
+		.panel {
+			padding: 1rem;
+		}
+
+		.masthead {
+			font-size: 0.62rem;
+			letter-spacing: 0.12em;
+		}
+
+		.masthead-mark {
+			width: 2.25rem;
+		}
+
+		.actions {
+			flex-direction: column;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		button,
+		.fill {
+			transition: none;
+		}
 	}
 </style>

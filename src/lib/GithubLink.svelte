@@ -13,19 +13,32 @@
 <style>
 	a {
 		position: fixed;
-		top: 0.5rem;
-		left: 0.5rem;
-		width: clamp(2em, 2vw, 3em);
-		height: clamp(2em, 2vw, 3em);
-		border-radius: 50%;
-		margin-inline: auto;
+		top: 1rem;
+		left: 1rem;
+		z-index: 100;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		background: var(--ink);
+		border: 3px solid var(--ink);
+		color: var(--paper-2);
+		transition: background-color 0.12s linear;
+	}
 
-		& svg {
-			fill: #242424;
+	a:hover {
+		background: var(--red);
+	}
 
-			&:hover {
-				fill: #666;
-			}
-		}
+	a:focus-visible {
+		outline: 3px solid var(--red);
+		outline-offset: 3px;
+	}
+
+	a svg {
+		display: block;
+		width: 1.35rem;
+		height: 1.35rem;
+		fill: currentColor;
 	}
 </style>
