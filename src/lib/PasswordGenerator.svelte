@@ -268,7 +268,6 @@
 		background: var(--card);
 		border: 3px solid var(--ink);
 		color: var(--ink);
-		font-family: var(--grotesk);
 	}
 
 	/* masthead: black bar + red index + red/black stripe */
@@ -319,7 +318,7 @@
 			max-width: 280px;
 			height: auto;
 			margin: 0 auto 0.75rem;
-			filter: brightness(0); /* flattens the logo to ink */
+			filter: brightness(0);
 			@media (width <= 768px) {
 				max-width: 230px;
 			}
@@ -414,7 +413,6 @@
 			gap: 0.65rem;
 			padding: 0.55rem 0.1rem;
 			border-bottom: 2px solid var(--ink);
-			font-family: var(--grotesk);
 			font-size: 0.92rem;
 			font-weight: 700;
 			letter-spacing: 0.08em;
@@ -463,7 +461,6 @@
 		border-radius: 0;
 		background: var(--paper-2);
 		color: var(--ink);
-		font-family: var(--grotesk);
 		font-size: 0.82rem;
 		font-weight: 800;
 		letter-spacing: 0.14em;

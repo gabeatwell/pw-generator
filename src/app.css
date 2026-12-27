@@ -53,7 +53,7 @@ body {
 body {
 	background: var(--bg);
 	color: var(--fg);
-	font-family: var(--grotesk);
+	font-family: var(--display);
 	-webkit-font-smoothing: antialiased;
 }
 
