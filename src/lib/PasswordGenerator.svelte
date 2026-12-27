@@ -264,6 +264,7 @@
 	.wrapper {
 		width: 100%;
 		max-width: 520px;
+		min-width: 0;
 		box-sizing: border-box;
 		background: var(--card);
 		border: 3px solid var(--ink);
@@ -346,10 +347,15 @@
 
 	.length {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 0.6rem 1rem;
 		margin-bottom: 1.15rem;
+
+		& input[type='number'] {
+			margin-left: auto;
+		}
 	}
 
 	.field-head,

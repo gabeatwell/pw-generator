@@ -12,6 +12,7 @@
 	main {
 		position: relative;
 		isolation: isolate;
+		width: 100%;
 		min-height: 100svh;
 		display: grid;
 		place-items: center;
