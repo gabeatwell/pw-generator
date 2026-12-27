@@ -1,23 +1,39 @@
 @font-face {
-	font-family: 'Suez';
+	font-family: 'CascadiaCode';
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 100 900;
 	font-display: swap;
-	src: url('/fonts/suez-one.woff2') format('woff2');
+	src: url('/fonts/CascadiaCode.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'DMSans';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/DMSans.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Unna';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/Unna-Regular.woff2') format('woff2');
 }
 
 :root {
 	/* constructivism palette */
-	--paper: #e9e4e4;
-	--paper-2: #fefefe;
-	--ink: #0b070a;
-	--accent: #f9243e;
-	--support: #8b220d;
+	--paper: hsl(0, 10.2%, 90.4%);
+	--paper-2: hsl(0, 0%, 99.6%);
+	--ink: hsl(315, 22.2%, 3.5%);
+	--accent: hsl(352.7, 94.7%, 55.9%);
+	--support: hsl(10, 82.9%, 29.8%);
+	--fair: hsl(30, 82.9%, 29.8%);
+	--good: hsl(50, 71.4%, 13.2%);
 
 	/* type */
-	--display: 'Suez', 'Courier New', monospace;
-	--grotesk: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-	--mono: 'Courier New', ui-monospace, monospace;
+	--display: 'DMSans', sans-serif;
+	--serifk: 'Unna', serif;
+	--mono: 'CascadiaCode', monospace;
 
 	/* semantic aliases */
 	--bg: var(--paper);

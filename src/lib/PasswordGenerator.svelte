@@ -35,13 +35,13 @@
 		const pct = (selectedCount / 4) * 100;
 		switch (selectedCount) {
 			case 0:
-				return { label: 'No types selected', pct: 0, color: 'var(--danger)' };
+				return { label: 'No types selected', pct: 0, color: 'var(--support)' };
 			case 1:
-				return { label: 'Weak', pct, color: 'var(--red)' };
+				return { label: 'Weak', pct, color: 'var(--accent)' };
 			case 2:
-				return { label: 'Fair', pct, color: 'var(--ochre)' };
+				return { label: 'Fair', pct, color: 'var(--fair)' };
 			case 3:
-				return { label: 'Good', pct, color: 'var(--olive)' };
+				return { label: 'Good', pct, color: 'var(--good)' };
 			default:
 				return { label: 'Excellent', pct, color: 'var(--ink)' };
 		}
@@ -300,6 +300,8 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+		font-size: 0.9rem;
+		font-weight: 600;
 	}
 
 	.masthead-mark {
@@ -359,7 +361,7 @@
 		margin: 0;
 		padding: 0;
 		font-family: var(--mono);
-		font-size: 0.75rem;
+		font-size: 1rem;
 		font-weight: 700;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
@@ -500,10 +502,10 @@
 	.error {
 		margin: 0.85rem 0 0;
 		padding: 0.6rem 0.75rem;
-		border: 2px solid var(--danger);
+		border: 2px solid var(--support);
 		border-left-width: 6px;
 		background: var(--paper-2);
-		color: var(--danger);
+		color: var(--support);
 		font-family: var(--mono);
 		font-size: 1rem;
 		font-weight: 700;
@@ -583,7 +585,7 @@
 		& h4 {
 			margin: 0 0 0.3rem;
 			font-family: var(--mono);
-			font-size: 0.66rem;
+			font-size: 0.8rem;
 			font-weight: 700;
 			letter-spacing: 0.18em;
 			text-align: center;
