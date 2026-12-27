@@ -289,7 +289,7 @@
 		display: grid;
 		place-items: center;
 		padding: 0.55rem 0.8rem;
-		background: var(--red);
+		background: var(--accent);
 		border-right: 3px solid var(--ink);
 	}
 
@@ -305,22 +305,22 @@
 	.masthead-mark {
 		width: clamp(2.5rem, 20%, 5.5rem);
 		border-left: 3px solid var(--ink);
-		background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--ink) 8px 16px);
+		background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, var(--ink) 8px 16px);
 	}
 
 	.panel {
 		padding: clamp(1rem, 4vw, 1.75rem);
-	}
 
-	.panel img {
-		display: block;
-		width: 100%;
-		max-width: 280px;
-		height: auto;
-		margin: 0 auto 0.75rem;
-		filter: brightness(0); /* flattens the logo to ink */
-		@media (width <= 768px) {
-			max-width: 230px;
+		& img {
+			display: block;
+			width: 100%;
+			max-width: 280px;
+			height: auto;
+			margin: 0 auto 0.75rem;
+			filter: brightness(0); /* flattens the logo to ink */
+			@media (width <= 768px) {
+				max-width: 230px;
+			}
 		}
 	}
 
@@ -397,36 +397,36 @@
 		padding: 0;
 		border: 0;
 		min-width: 0;
-	}
 
-	.charset legend {
-		margin-bottom: 0.6rem;
-	}
+		& em {
+			font-style: normal;
+		}
 
-	.charset label {
-		display: flex;
-		align-items: center;
-		gap: 0.65rem;
-		padding: 0.55rem 0.1rem;
-		border-bottom: 2px solid var(--ink);
-		font-family: var(--grotesk);
-		font-size: 0.92rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		cursor: pointer;
-	}
+		& legend {
+			margin-bottom: 0.6rem;
+		}
 
-	.charset label:last-child {
-		border-bottom: 3px solid var(--ink);
-	}
+		& label {
+			display: flex;
+			align-items: center;
+			gap: 0.65rem;
+			padding: 0.55rem 0.1rem;
+			border-bottom: 2px solid var(--ink);
+			font-family: var(--grotesk);
+			font-size: 0.92rem;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			cursor: pointer;
 
-	.charset label:hover em {
-		color: var(--red-dark);
-	}
+			&:last-child {
+				border-bottom: 3px solid var(--ink);
+			}
 
-	.charset em {
-		font-style: normal;
+			&:hover em {
+				color: var(--support);
+			}
+		}
 	}
 
 	input[type='checkbox'] {
@@ -442,12 +442,12 @@
 	}
 
 	input[type='checkbox']:checked {
-		background: var(--red);
+		background: var(--accent);
 	}
 
 	input[type='number']:focus-visible,
 	input[type='checkbox']:focus-visible {
-		outline: 3px solid var(--red);
+		outline: 3px solid var(--accent);
 		outline-offset: 2px;
 	}
 
@@ -470,31 +470,31 @@
 		transition:
 			background-color 0.12s linear,
 			color 0.12s linear;
-	}
 
-	button:focus-visible {
-		outline: 3px solid var(--red);
-		outline-offset: 3px;
-	}
+		&:focus-visible {
+			outline: 3px solid var(--accent);
+			outline-offset: 3px;
+		}
 
-	button:disabled {
-		opacity: 0.4;
-		cursor: not-allowed;
+		&:disabled {
+			opacity: 0.4;
+			cursor: not-allowed;
+		}
 	}
 
 	.gen {
 		display: flex;
 		width: 100%;
-		background: var(--red);
+		background: var(--accent);
 		color: var(--paper-2);
-	}
 
-	.gen:hover:not(:disabled) {
-		background: var(--ink);
-	}
+		&:hover:not(:disabled) {
+			background: var(--ink);
+		}
 
-	.gen:active:not(:disabled) {
-		background: var(--red-dark);
+		&:active:not(:disabled) {
+			background: var(--support);
+		}
 	}
 
 	.error {
@@ -505,7 +505,7 @@
 		background: var(--paper-2);
 		color: var(--danger);
 		font-family: var(--mono);
-		font-size: 0.78rem;
+		font-size: 1rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;
 		line-height: 1.45;
@@ -526,7 +526,7 @@
 		right: 1rem;
 		padding: 0.18rem 0.55rem;
 		border: 2px solid var(--ink);
-		background: var(--red);
+		background: var(--accent);
 		color: var(--paper-2);
 		font-family: var(--mono);
 		font-size: 0.62rem;
@@ -549,14 +549,14 @@
 		font-weight: 700;
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
-	}
 
-	.strength-head .label {
-		color: var(--ink);
-	}
+		& .label {
+			color: var(--ink);
+		}
 
-	.strength-head .value {
-		font-weight: 700;
+		& .value {
+			font-weight: 700;
+		}
 	}
 
 	.track {
@@ -579,17 +579,17 @@
 		padding: 0.6rem 0.5rem 0.7rem;
 		border: 2px solid var(--ink);
 		background: var(--paper-2);
-	}
 
-	.result h4 {
-		margin: 0 0 0.3rem;
-		font-family: var(--mono);
-		font-size: 0.66rem;
-		font-weight: 700;
-		letter-spacing: 0.18em;
-		text-align: center;
-		text-transform: uppercase;
-		color: var(--ink);
+		& h4 {
+			margin: 0 0 0.3rem;
+			font-family: var(--mono);
+			font-size: 0.66rem;
+			font-weight: 700;
+			letter-spacing: 0.18em;
+			text-align: center;
+			text-transform: uppercase;
+			color: var(--ink);
+		}
 	}
 
 	.pw {
@@ -611,37 +611,37 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
-	}
 
-	.actions button {
-		flex: 1 1 8rem;
-		padding: 0.7rem 0.75rem;
-		font-size: 0.74rem;
+		& button {
+			flex: 1 1 8rem;
+			padding: 0.7rem 0.75rem;
+			font-size: 0.74rem;
+		}
 	}
 
 	.copy {
 		background: var(--ink);
 		color: var(--paper-2);
-	}
 
-	.copy:hover:not(:disabled) {
-		background: var(--red);
+		&:hover:not(:disabled) {
+			background: var(--accent);
+		}
 	}
 
 	.copy:active:not(:disabled),
 	.save:active:not(:disabled) {
-		background: var(--red-dark);
+		background: var(--support);
 		color: var(--paper-2);
 	}
 
 	.save {
 		background: var(--paper-2);
 		color: var(--ink);
-	}
 
-	.save:hover:not(:disabled) {
-		background: var(--ink);
-		color: var(--paper-2);
+		&:hover:not(:disabled) {
+			background: var(--ink);
+			color: var(--paper-2);
+		}
 	}
 
 	.ico {
@@ -659,7 +659,7 @@
 		max-width: calc(100vw - 2rem);
 		margin-inline: auto;
 		padding: 0.65rem 1rem;
-		border: 3px solid var(--red);
+		border: 3px solid var(--accent);
 		background: var(--ink);
 		color: var(--paper-2);
 		font-family: var(--mono);

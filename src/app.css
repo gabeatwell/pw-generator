@@ -8,14 +8,11 @@
 
 :root {
 	/* constructivism palette */
-	--paper: #e8e1cf;
-	--paper-2: #f5f1e5;
-	--ink: #141414;
-	--red: #c81e12;
-	--red-dark: #9c150c;
-	--ochre: #7a4d00;
-	--olive: #4d6116;
-	--danger: #b3161c;
+	--paper: #e9e4e4;
+	--paper-2: #fefefe;
+	--ink: #0b070a;
+	--accent: #f9243e;
+	--support: #8b220d;
 
 	/* type */
 	--display: 'Suez', 'Courier New', monospace;
@@ -45,6 +42,6 @@ body {
 }
 
 ::selection {
-	background: var(--red);
+	background: var(--accent);
 	color: var(--paper-2);
 }

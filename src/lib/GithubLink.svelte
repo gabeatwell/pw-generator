@@ -27,11 +27,11 @@
 	}
 
 	a:hover {
-		background: var(--red);
+		background: var(--accent);
 	}
 
 	a:focus-visible {
-		outline: 3px solid var(--red);
+		outline: 3px solid var(--accent);
 		outline-offset: 3px;
 	}
 

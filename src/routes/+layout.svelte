@@ -30,7 +30,7 @@
 			aspect-ratio: 1;
 			top: clamp(-150px, -7vw, -60px);
 			right: clamp(-130px, -6vw, -50px);
-			background: var(--red);
+			background: var(--accent);
 			border-radius: 50%;
 		}
 

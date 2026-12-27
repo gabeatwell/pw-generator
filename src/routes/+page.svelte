@@ -13,5 +13,3 @@
 <PasswordGenerator />
 
 <GithubLink />
-
-<style></style>
