@@ -1,7 +1,7 @@
 <script>
-	import SEO from '$lib/SEO.svelte';
-	import PasswordGenerator from '$lib/PasswordGenerator.svelte';
-	import GithubLink from '$lib/GithubLink.svelte';
+	import SEO from '#lib/SEO.svelte';
+	import PasswordGenerator from '#lib/PasswordGenerator.svelte';
+	import GithubLink from '#lib/GithubLink.svelte';
 </script>
 
 <SEO
