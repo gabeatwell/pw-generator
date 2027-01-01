@@ -1,11 +1,14 @@
 <script lang="ts">
 	import '../app.css';
+	import type { Snippet } from 'svelte';
+
+	let { children }: { children: Snippet } = $props();
 </script>
 
 <main>
 	<span class="shape shape-circle" aria-hidden="true"></span>
 	<span class="shape shape-bar" aria-hidden="true"></span>
-	<slot />
+	{@render children()}
 </main>
 
 <style>
